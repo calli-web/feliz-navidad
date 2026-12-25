@@ -50,6 +50,7 @@ const ESTILOS = [
 const ESPECIALES = {
   dorado: ['estrellas', '#dda63a', '#fff4d2', 0xa5101f],
   azul: ['estrellas', '#122a63', '#f0cf83', 0xe3b55a],
+  verde: ['cuadros', '#0e4a35', '#f0cf83', 0xe8e2d4],
   vino: ['copos', '#8a1338', '#ffe3e0', 0xf4e6da],
 };
 
@@ -93,10 +94,18 @@ export class Regalo extends THREE.Group {
       this.nombre.rotation.z = -0.05;
       this.add(this.nombre);
     }
+    // Los regalos con nombre pueden dibujarse por delante del velo oscuro.
+    if (persona) this.traverse(o => { if (o.material) o.material.transparent = true; });
     // Zona de toque un poco más grande que el regalo: más fácil con el dedo.
     this.zona = new THREE.Mesh(new THREE.BoxGeometry(ancho + 0.1, alto + 0.22, fondo + 0.1).translate(0, alto / 2 + 0.08, 0), new THREE.MeshBasicMaterial({ visible: false }));
     this.zona.regalo = this;
     this.add(this.zona);
+  }
+
+  /** Delante (true) o detrás (false) del velo que oscurece el fondo. */
+  set adelante(si) {
+    this.traverse(o => { o.renderOrder = si ? 7 : 0; });
+    this.resplandor.renderOrder = si ? 8 : 0;
   }
 
   saltar(reloj) {
@@ -221,6 +230,7 @@ export class Montana extends THREE.Group {
   sacar(regalo) {
     return regalo.regalitos ??= regalo.grupo.personas.map((persona, i) => {
       const r = new Regalo({ ancho: 0.62, alto: 0.56, fondo: 0.6, estilo: i * 4 + 1, persona });
+      r.adelante = true;
       this.regalitos.push(r);
       return r;
     });

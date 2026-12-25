@@ -6,7 +6,7 @@
 export const MUSICA = 'audio/musica.mp3';
 export const VOLUMEN = 0.55; // de 0 (silencio) a 1 (máximo)
 
-export const FIRMA = 'Abel';
+export const FIRMA = 'Kevin';
 
 export const TEXTOS = {
   buscarVela: 'Hay una vela escondida en la oscuridad',
@@ -17,6 +17,7 @@ export const TEXTOS = {
   buscarRegalo: 'Encuentra tu regalo',
   comoBuscarRegalo: 'Gira el árbol y toca los regalos',
   tocaTuNombre: 'Toca el regalito con tu nombre',
+  tocaParaAbrir: 'Toca el regalito para abrir la carta',
   volver: 'Volver al árbol',
   terminar: 'Terminar',
   final: 'Que nunca falten los momentos en familia',
@@ -73,10 +74,16 @@ export const GRUPOS = [
   {
     etiqueta: 'Mujeres Jóvenes', lema: 'Presidencia de Mujeres Jóvenes', papel: 'vino',
     personas: [
-      { id: 'abby', etiqueta: 'Abby', rol: 'Presidenta' },
+      { id: 'abby', etiqueta: 'Abigail', rol: 'Presidenta' },
       { id: 'sherin', etiqueta: 'Sherin', rol: 'Primera consejera' },
       { id: 'marjorie', etiqueta: 'Marjorie', rol: 'Segunda consejera' },
       { id: 'belen-mj', etiqueta: 'Belén', rol: 'Secretaria' },
+    ],
+  },
+  {
+    etiqueta: 'Los Desvelados', lema: 'Un mensaje para todos ustedes', papel: 'verde',
+    personas: [
+      { id: 'desvelados', etiqueta: 'Los Desvelados', rol: 'Para todos' },
     ],
   },
 ];

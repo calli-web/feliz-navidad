@@ -56,11 +56,12 @@ class Experiencia {
     this.vuelta = { angulo: 0, impulso: 0, subir: 0, subirFin: 0, cerca: 1, cercaFin: 1, descanso: 5 };
     this.rafaga = 0;
     this.primerPlano = new THREE.Group();
-    this.velo = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshBasicMaterial({ color: 0x050a1c, transparent: true, opacity: 0, depthWrite: false, fog: false }));
+    this.velo = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshBasicMaterial({ color: 0x050a1c, transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false }));
     this.velo.visible = false;
     this.velo.renderOrder = 6;
     this.fosforo = new Fosforo();
     this.chispas = new Chispas();
+    this.chispas.renderOrder = 9;
     this.escena.add(this.cuarto, this.exterior, this.giratorio, this.arbol.luz, this.primerPlano, this.velo, this.fosforo, this.chispas);
 
     if (!this.movil) {
@@ -436,6 +437,7 @@ class Experiencia {
     sonido.regalo();
     await r.saltar(reloj);
     primerPlano.attach(r);
+    r.adelante = true;
     const destino = this.delante(0, -0.12, 4.6);
     destino.y -= r.alto / 2;
     velo.visible = true;
@@ -473,6 +475,7 @@ class Experiencia {
     const devuelto = r.volver(reloj);
     await Promise.all([salida, devuelto]);
     montana.attach(r);
+    r.adelante = false;
     this.grupoAbierto = r;
     this.vistaGrupo();
   }
@@ -482,7 +485,7 @@ class Experiencia {
     this.regalitosAfuera = r.regalitos.map(c => c.zona);
     this.ocupado = false;
     interfaz.titulo(true, r.grupo.etiqueta, r.grupo.lema);
-    interfaz.guia(TEXTOS.tocaTuNombre);
+    interfaz.guia(r.regalitos.length > 1 ? TEXTOS.tocaTuNombre : TEXTOS.tocaParaAbrir);
     interfaz.boton(TEXTOS.volver).then(() => this.cerrarGrupo());
   }
 
