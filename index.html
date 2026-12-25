@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Feliz Navidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Una sorpresa de Navidad para ti.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 6l12 30 32 2-25 20 8 32-27-18-27 18 8-32L6 38l32-2z' fill='%23f2c14e'/></svg>">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="importmap">
+    { "imports": { "three": "./lib/three/three.module.min.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+  <script type="module" src="js/principal.js"></script>
+</head>
+<body>
+  <canvas id="escena" aria-label="Escena navideña en 3D"></canvas>
+
+  <div id="carga"><p>Preparando tu sorpresa…</p></div>
+  <script>
+    if (location.protocol === 'file:') document.querySelector('#carga p').textContent = 'Para ver la página en tu computadora, ejecuta: python ver.py';
+  </script>
+
+  <button id="sonido" type="button" aria-label="Silenciar" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15 9a4 4 0 010 6M17.5 6.5a8 8 0 010 11"/><path class="tachado" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+  </button>
+
+  <header id="titulo"><h1 id="titulo-grande"></h1><p id="titulo-familia"></p></header>
+
+  <main id="abajo">
+    <div id="aviso" role="status"><p id="aviso-texto"></p><p id="aviso-nota"></p></div>
+    <div id="guia" role="status"><p id="guia-titulo"></p><p id="guia-detalle"></p></div>
+    <div id="lista"></div>
+    <button id="accion" class="boton" type="button"></button>
+  </main>
+
+  <section id="clave" role="dialog" aria-modal="true" aria-labelledby="clave-nombre">
+    <form id="formulario" autocomplete="off">
+      <p>Este regalo es para</p>
+      <h2 id="clave-nombre"></h2>
+      <label for="campo">Escribe tu contraseña</label>
+      <input id="campo" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <p id="error" role="alert"></p>
+      <button id="abrir" class="boton" type="submit">Abrir mi regalo</button>
+      <button id="seguir" type="button">No es mío, seguir buscando</button>
+    </form>
+  </section>
+
+  <section id="carta" role="dialog" aria-modal="true" aria-labelledby="carta-para">
+    <article id="carta-hoja" tabindex="-1">
+      <h2 id="carta-para"></h2>
+      <div id="carta-texto"></div>
+      <p id="carta-firma"></p>
+      <button id="carta-cerrar" class="boton" type="button"></button>
+    </article>
+  </section>
+
+  <section id="final">
+    <h2>Feliz Navidad</h2>
+    <p id="final-frase"></p>
+    <button id="repetir" class="boton" type="button">Ver otra vez</button>
+  </section>
+  <noscript>Activa JavaScript en tu navegador para ver esta sorpresa.</noscript>
+</body>
+</html>

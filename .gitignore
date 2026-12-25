@@ -1,0 +1,5 @@
+# Las cartas sin cifrar y las contraseñas NUNCA se suben a GitHub.
+privado/
+__pycache__/
+*.pyc
+.vscode/
